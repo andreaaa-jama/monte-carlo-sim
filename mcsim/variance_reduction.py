@@ -9,6 +9,7 @@ which is equivalent to reaching the same precision with fewer paths.
 
 import numpy as np
 
+
 def mc_call_antithetic(S0, K, r, sigma, T, n_paths, seed=None):
     n_pairs = n_paths // 2
     rng = np.random.default_rng(seed)
@@ -30,6 +31,7 @@ def mc_call_antithetic(S0, K, r, sigma, T, n_paths, seed=None):
     ci = (price - 1.96 * std_error, price + 1.96 * std_error)
     return price, std_error, ci
 
+
 def mc_call_control_variate(S0, K, r, sigma, T, n_paths, seed=None):
     rng = np.random.default_rng(seed)
     Z = rng.standard_normal(n_paths)
@@ -37,8 +39,8 @@ def mc_call_control_variate(S0, K, r, sigma, T, n_paths, seed=None):
     ST = S0 * np.exp((r - sigma**2 / 2) * T + sigma * np.sqrt(T) * Z)
     discount = np.exp(-r * T)
 
-    Y = discount * np.maximum(ST - K, 0.0)   # what we want to estimate
-    X = discount * ST                        # control: E[X] = S0 exactly
+    Y = discount * np.maximum(ST - K, 0.0)  # what we want to estimate
+    X = discount * ST  # control: E[X] = S0 exactly
 
     cov = np.cov(Y, X, ddof=1)
     beta = cov[0, 1] / cov[1, 1]

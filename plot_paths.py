@@ -20,10 +20,15 @@ ax1.set_xlabel("Time (years)")
 ax1.set_ylabel("Price")
 
 ax2.hist(final, bins=100, density=True, alpha=0.8)
-ax2.axvline(final.mean(), color="black", linestyle="--",
-            label=f"Mean = {final.mean():.2f}")
-ax2.axvline(S0 * np.exp(mu * T), color="red", linestyle=":",
-            label=f"Theory = {S0 * np.exp(mu * T):.2f}")
+ax2.axvline(
+    final.mean(), color="black", linestyle="--", label=f"Mean = {final.mean():.2f}"
+)
+ax2.axvline(
+    S0 * np.exp(mu * T),
+    color="red",
+    linestyle=":",
+    label=f"Theory = {S0 * np.exp(mu * T):.2f}",
+)
 ax2.set_title(f"Final prices ({n_paths:,} paths)")
 ax2.set_xlabel("Price at T")
 ax2.set_ylabel("Density")

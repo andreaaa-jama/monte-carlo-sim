@@ -24,9 +24,11 @@ def geometric_asian_call(S0, K, r, sigma, T, n_steps):
     return np.exp(-r * T) * (expected_G * norm.cdf(d1) - K * norm.cdf(d2))
 
 
-def mc_asian_call(S0, K, r, sigma, T, n_steps, n_paths, seed=None, control_variate=True):
+def mc_asian_call(
+    S0, K, r, sigma, T, n_steps, n_paths, seed=None, control_variate=True
+):
     paths = simulate_gbm(S0, r, sigma, T, n_steps, n_paths, seed=seed)
-    prices = paths[:, 1:]                      # drop S0: average over the n_steps fixings
+    prices = paths[:, 1:]  # drop S0: average over the n_steps fixings
     discount = np.exp(-r * T)
 
     arithmetic_avg = prices.mean(axis=1)

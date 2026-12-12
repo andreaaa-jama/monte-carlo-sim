@@ -126,20 +126,28 @@ bias; the pathwise estimator has neither the bump nor the bias.
 
 ## Validation
 
-Tests (`pytest`) check the simulator against closed-form results:
+27 `pytest` tests check every estimator against an exact answer or an independent method:
 
-- output shape and starting value,
-- reproducibility with a fixed seed,
-- mean of final prices vs `S0 · e^{μT}`, within 3 standard errors,
-- mean and standard deviation of log-returns vs `(μ − σ²/2)T` and `σ√T`.
+- GBM paths: shape, starting value, mean of S_T and log-return statistics vs closed form.
+- European call: Monte Carlo (plain, antithetic, control variate) vs Black-Scholes, within 3 standard errors.
+- Asian: geometric formula vs simulation, reduction to Black-Scholes with one fixing,
+  agreement of plain and control-variate estimators, price ordering.
+- Barrier: limiting cases, Monte Carlo vs the BGK-corrected formula, upward discretisation bias.
+- Greeks: finite-difference and pathwise estimators vs Black-Scholes delta and vega.
 
 ## Project structure
 
 ```
-mcsim/paths.py        GBM path simulator
-tests/test_paths.py   statistical tests
-plot_paths.py         generates figures/gbm_paths.png
-figures/              output plots
+mcsim/
+  paths.py               GBM path simulator (exact solution)
+  pricers.py             Black-Scholes price and Greeks, plain Monte Carlo
+  variance_reduction.py  antithetic variates, control variate
+  asian.py               arithmetic Asian call, geometric control variate
+  barrier.py             down-and-out call, BGK correction
+  greeks.py              finite-difference (CRN) and pathwise Greeks
+tests/                   one test file per module
+plot_*.py                scripts that regenerate figures/
+notebooks/results.ipynb  full walkthrough with outputs
 ```
 
 ## Quickstart
@@ -163,6 +171,8 @@ jupyter notebook notebooks/results.ipynb   # full walkthrough       # regenerate
 ```python
 from mcsim.paths import simulate_gbm
 
-paths = simulate_gbm(S0=100, mu=0.05, sigma=0.2, T=1, n_steps=252, n_paths=100_000, seed=1)
+paths = simulate_gbm(
+    S0=100, mu=0.05, sigma=0.2, T=1, n_steps=252, n_paths=100_000, seed=1
+)
 # shape: (n_paths, n_steps + 1)
 ```

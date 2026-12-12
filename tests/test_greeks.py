@@ -29,4 +29,3 @@ def test_common_random_numbers_shrink_the_error():
     _, se_crn = mc_delta(S0, K, r, sigma, T, N, seed=1, common_random_numbers=True)
     _, se_ind = mc_delta(S0, K, r, sigma, T, N, seed=1, common_random_numbers=False)
     assert se_crn < se_ind / 10
-    

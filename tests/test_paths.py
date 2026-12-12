@@ -1,4 +1,5 @@
 import numpy as np
+
 from mcsim.paths import simulate_gbm
 
 S0, mu, sigma, T = 100, 0.05, 0.2, 1

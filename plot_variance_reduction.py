@@ -13,11 +13,17 @@ n_reps = 2_000
 
 methods = {
     "Plain Monte Carlo": lambda s: mc_call(S0, K, r, sigma, T, N, seed=s)[0],
-    "Antithetic variates": lambda s: mc_call_antithetic(S0, K, r, sigma, T, N, seed=s)[0],
-    "Control variate (stock price)": lambda s: mc_call_control_variate(S0, K, r, sigma, T, N, seed=s)[0],
+    "Antithetic variates": lambda s: mc_call_antithetic(S0, K, r, sigma, T, N, seed=s)[
+        0
+    ],
+    "Control variate (stock price)": lambda s: mc_call_control_variate(
+        S0, K, r, sigma, T, N, seed=s
+    )[0],
 }
 
-estimates = {name: np.array([f(s) for s in range(n_reps)]) for name, f in methods.items()}
+estimates = {
+    name: np.array([f(s) for s in range(n_reps)]) for name, f in methods.items()
+}
 plain_var = estimates["Plain Monte Carlo"].var()
 
 fig, axes = plt.subplots(3, 1, figsize=(9, 7), sharex=True)
@@ -28,8 +34,13 @@ for i, (ax, (name, prices)) in enumerate(zip(axes, estimates.items())):
     ax.hist(prices, bins=bins, color=f"C{i}", alpha=0.85)
     ax.axvline(exact, color="black", linestyle="--")
     ax.set_yticks([])
-    ax.text(0.01, 0.78, f"{name}\nspread ±{prices.std():.3f}   variance reduction ×{ratio:.1f}",
-            transform=ax.transAxes, fontsize=10)
+    ax.text(
+        0.01,
+        0.78,
+        f"{name}\nspread ±{prices.std():.3f}   variance reduction ×{ratio:.1f}",
+        transform=ax.transAxes,
+        fontsize=10,
+    )
 
 axes[0].set_title(f"Call price estimates, {N:,} paths each, {n_reps:,} repeated runs")
 axes[-1].set_xlabel("Estimated call price (dashed line = Black-Scholes 10.4506)")
@@ -39,5 +50,7 @@ Path("figures").mkdir(exist_ok=True)
 fig.savefig("figures/variance_reduction.png", dpi=150)
 
 for name, prices in estimates.items():
-    print(f"{name:32s} mean={prices.mean():.4f}  std={prices.std():.4f}  "
-          f"variance reduction x{plain_var / prices.var():.1f}")
+    print(
+        f"{name:32s} mean={prices.mean():.4f}  std={prices.std():.4f}  "
+        f"variance reduction x{plain_var / prices.var():.1f}"
+    )

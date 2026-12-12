@@ -11,17 +11,11 @@ import numpy as np
 
 
 def _discounted_payoffs(S0, K, r, sigma, T, Z):
-    """Discounted European call payoffs for given standard normal draws Z."""
     ST = S0 * np.exp((r - sigma**2 / 2) * T + sigma * np.sqrt(T) * Z)
     return np.exp(-r * T) * np.maximum(ST - K, 0.0)
 
 
 def mc_delta(S0, K, r, sigma, T, n_paths, h=0.5, seed=None, common_random_numbers=True):
-    """Delta by central finite difference: (C(S0 + h) - C(S0 - h)) / (2h).
-
-    With common_random_numbers=True, both prices use the same draws Z.
-    Returns (delta, standard_error).
-    """
     rng = np.random.default_rng(seed)
     Z_up = rng.standard_normal(n_paths)
     Z_down = Z_up if common_random_numbers else rng.standard_normal(n_paths)
@@ -32,10 +26,6 @@ def mc_delta(S0, K, r, sigma, T, n_paths, h=0.5, seed=None, common_random_number
 
 
 def mc_vega(S0, K, r, sigma, T, n_paths, h=0.01, seed=None, common_random_numbers=True):
-    """Vega by central finite difference: (C(sigma + h) - C(sigma - h)) / (2h).
-
-    Returns (vega, standard_error).
-    """
     rng = np.random.default_rng(seed)
     Z_up = rng.standard_normal(n_paths)
     Z_down = Z_up if common_random_numbers else rng.standard_normal(n_paths)
@@ -58,11 +48,6 @@ def _finite_difference(up, down, h, common_random_numbers):
 
 
 def mc_delta_pathwise(S0, K, r, sigma, T, n_paths, seed=None):
-    """Delta by the pathwise method: average of exp(-rT) * 1{S_T > K} * S_T / S0.
-
-    No bump needed: differentiate the payoff of each path directly.
-    Returns (delta, standard_error).
-    """
     rng = np.random.default_rng(seed)
     Z = rng.standard_normal(n_paths)
     ST = S0 * np.exp((r - sigma**2 / 2) * T + sigma * np.sqrt(T) * Z)

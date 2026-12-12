@@ -3,7 +3,11 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 
-from mcsim.barrier import down_and_out_call, down_and_out_call_discrete, mc_down_and_out_call
+from mcsim.barrier import (
+    down_and_out_call,
+    down_and_out_call_discrete,
+    mc_down_and_out_call,
+)
 from mcsim.paths import simulate_gbm
 
 S0, K, H, r, sigma, T = 100, 100, 90, 0.05, 0.2, 1
@@ -16,8 +20,14 @@ paths = simulate_gbm(S0, r, sigma, T, 252, 30, seed=7)
 t = np.linspace(0, T, 253)
 for p in paths:
     alive = p.min() > H
-    ax1.plot(t, p, linewidth=1, color=None if alive else "lightgrey", alpha=0.9 if alive else 1,
-             zorder=2 if alive else 1)
+    ax1.plot(
+        t,
+        p,
+        linewidth=1,
+        color=None if alive else "lightgrey",
+        alpha=0.9 if alive else 1,
+        zorder=2 if alive else 1,
+    )
 ax1.axhline(H, color="red", linewidth=2, label=f"Barrier H = {H}")
 ax1.axhline(K, color="black", linestyle=":", label=f"Strike K = {K}")
 ax1.set_title("Paths that touch the barrier are knocked out (grey)")
@@ -32,10 +42,16 @@ prices = np.array([m[0] for m in mc])
 errors = np.array([1.96 * m[1] for m in mc])
 bgk = [down_and_out_call_discrete(S0, K, H, r, sigma, T, n) for n in steps]
 
-ax2.errorbar(steps, prices, yerr=errors, fmt="o", capsize=3, label="Monte Carlo (95% CI)")
+ax2.errorbar(
+    steps, prices, yerr=errors, fmt="o", capsize=3, label="Monte Carlo (95% CI)"
+)
 ax2.plot(steps, bgk, "s--", label="Continuous formula + BGK correction")
-ax2.axhline(continuous, color="black", linestyle="--",
-            label=f"Continuous barrier (exact) = {continuous:.3f}")
+ax2.axhline(
+    continuous,
+    color="black",
+    linestyle="--",
+    label=f"Continuous barrier (exact) = {continuous:.3f}",
+)
 ax2.set_xscale("log")
 ax2.set_xlabel("Number of monitoring dates (log scale)")
 ax2.set_ylabel("Down-and-out call price")

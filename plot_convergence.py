@@ -28,8 +28,14 @@ for run in range(n_runs):
 
 payoff_std = np.concatenate(all_payoffs).std()
 band = 1.96 * payoff_std / np.sqrt(n)
-ax.fill_between(n, exact - band, exact + band, color="grey", alpha=0.2,
-                label="95% band (±1.96 σ/√N)")
+ax.fill_between(
+    n,
+    exact - band,
+    exact + band,
+    color="grey",
+    alpha=0.2,
+    label="95% band (±1.96 σ/√N)",
+)
 ax.axhline(exact, color="black", linestyle="--", label=f"Black-Scholes = {exact:.2f}")
 ax.set_xscale("log")
 ax.set_ylim(exact - 6, exact + 6)
@@ -47,12 +53,19 @@ axes = []
 for i, N in enumerate(Ns):
     ax_h = fig.add_subplot(gs[i, 1], sharex=axes[0] if axes else None)
     axes.append(ax_h)
-    prices = np.array([mc_call(S0, K, r, sigma, T, N, seed=s)[0] for s in range(n_reps)])
+    prices = np.array(
+        [mc_call(S0, K, r, sigma, T, N, seed=s)[0] for s in range(n_reps)]
+    )
     ax_h.hist(prices, bins=bins, color=f"C{i}", alpha=0.85)
     ax_h.axvline(exact, color="black", linestyle="--")
     ax_h.set_yticks([])
-    ax_h.text(0.02, 0.8, f"N = {N:,}   (spread ±{prices.std():.2f})",
-              transform=ax_h.transAxes, fontsize=10)
+    ax_h.text(
+        0.02,
+        0.8,
+        f"N = {N:,}   (spread ±{prices.std():.2f})",
+        transform=ax_h.transAxes,
+        fontsize=10,
+    )
     if i < len(Ns) - 1:
         plt.setp(ax_h.get_xticklabels(), visible=False)
 axes[0].set_title(f"Price estimates over {n_reps:,} repeated runs")

@@ -13,17 +13,24 @@ bumps = np.array([0.01, 0.03, 0.1, 0.3, 1, 3, 10])
 
 results = {}
 for crn in (True, False):
-    est = [mc_delta(S0, K, r, sigma, T, N, h=h, seed=1, common_random_numbers=crn) for h in bumps]
+    est = [
+        mc_delta(S0, K, r, sigma, T, N, h=h, seed=1, common_random_numbers=crn)
+        for h in bumps
+    ]
     results[crn] = (np.array([e[0] for e in est]), np.array([e[1] for e in est]))
 
 fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13, 4.8))
 
 # ---- Left: the estimate itself ----
-for crn, label, c in [(False, "Independent random numbers", "C1"),
-                      (True, "Common random numbers", "C0")]:
+for crn, label, c in [
+    (False, "Independent random numbers", "C1"),
+    (True, "Common random numbers", "C0"),
+]:
     est, se = results[crn]
     ax1.errorbar(bumps, est, yerr=1.96 * se, fmt="o-", capsize=3, color=c, label=label)
-ax1.axhline(exact, color="black", linestyle="--", label=f"Black-Scholes delta = {exact:.4f}")
+ax1.axhline(
+    exact, color="black", linestyle="--", label=f"Black-Scholes delta = {exact:.4f}"
+)
 ax1.set_xscale("log")
 ax1.set_ylim(exact - 0.5, exact + 0.5)
 ax1.set_xlabel("Bump size h (log scale)")
@@ -33,8 +40,10 @@ ax1.legend(loc="lower left")
 ax1.grid(True, alpha=0.3)
 
 # ---- Right: the standard error ----
-for crn, label, c in [(False, "Independent random numbers", "C1"),
-                      (True, "Common random numbers", "C0")]:
+for crn, label, c in [
+    (False, "Independent random numbers", "C1"),
+    (True, "Common random numbers", "C0"),
+]:
     ax2.loglog(bumps, results[crn][1], "o-", color=c, label=label)
 ax2.set_xlabel("Bump size h (log scale)")
 ax2.set_ylabel("Standard error of the delta estimate")

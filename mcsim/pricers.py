@@ -32,6 +32,7 @@ def mc_call(S0, K, r, sigma, T, n_paths, seed=None):
     ci = (price - 1.96 * std_error, price + 1.96 * std_error)
     return price, std_error, ci
 
+
 def bs_delta(S0, K, r, sigma, T):
     d1 = (np.log(S0 / K) + (r + sigma**2 / 2) * T) / (sigma * np.sqrt(T))
     return norm.cdf(d1)
@@ -40,4 +41,3 @@ def bs_delta(S0, K, r, sigma, T):
 def bs_vega(S0, K, r, sigma, T):
     d1 = (np.log(S0 / K) + (r + sigma**2 / 2) * T) / (sigma * np.sqrt(T))
     return S0 * norm.pdf(d1) * np.sqrt(T)
-
