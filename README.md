@@ -4,6 +4,8 @@ A from-scratch Monte Carlo engine in Python (NumPy), built to simulate stock pri
 paths under Geometric Brownian Motion and, next, to price derivatives with
 quantified error. Every result is checked against a known analytical answer.
 
+**Full walkthrough with results:** [notebooks/results.ipynb](notebooks/results.ipynb)
+
 ## Model
 
 Prices follow Geometric Brownian Motion:
@@ -133,7 +135,7 @@ figures/              output plots
 ## Quickstart
 
 ```bash
-git clone https://github.com/<andreaaa-jama>/monte-carlo-sim.git
+git clone https://github.com/andreaaa-jama/monte-carlo-sim.git
 cd monte-carlo-sim
 python3 -m venv .venv
 source .venv/bin/activate

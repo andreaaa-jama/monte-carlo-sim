@@ -1,3 +1,13 @@
+"""
+European call pricing: Black-Scholes vs Monte Carlo.
+
+Provides the Black-Scholes closed-form price and a Monte Carlo estimator under
+the risk-neutral measure. Since a European payoff depends only on the final price,
+S_T is simulated in a single exact step. The Monte Carlo price is returned with
+its standard error and a 95% confidence interval, and is validated against the
+closed-form value in the tests.
+"""
+
 import numpy as np
 from scipy.stats import norm
 
@@ -23,13 +33,11 @@ def mc_call(S0, K, r, sigma, T, n_paths, seed=None):
     return price, std_error, ci
 
 def bs_delta(S0, K, r, sigma, T):
-    """Exact Black-Scholes delta of a European call: dC/dS0 = N(d1)."""
     d1 = (np.log(S0 / K) + (r + sigma**2 / 2) * T) / (sigma * np.sqrt(T))
     return norm.cdf(d1)
 
 
 def bs_vega(S0, K, r, sigma, T):
-    """Exact Black-Scholes vega of a European call: dC/dsigma = S0 * phi(d1) * sqrt(T)."""
     d1 = (np.log(S0 / K) + (r + sigma**2 / 2) * T) / (sigma * np.sqrt(T))
     return S0 * norm.pdf(d1) * np.sqrt(T)
 

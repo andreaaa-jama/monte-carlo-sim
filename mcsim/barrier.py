@@ -1,3 +1,12 @@
+"""
+Down-and-out barrier option pricing.
+
+The option is knocked out if the price falls below the barrier during its life.
+Monitoring the barrier only at discrete time steps misses crossings between steps
+and overprices the option, so the Broadie-Glasserman-Kou correction shifts the
+barrier to approximate continuous monitoring.
+"""
+
 import numpy as np
 
 from mcsim.paths import simulate_gbm

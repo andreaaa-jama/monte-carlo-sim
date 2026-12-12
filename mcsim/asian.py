@@ -1,3 +1,12 @@
+"""
+Arithmetic Asian option pricing.
+
+The arithmetic-average Asian option has no closed-form price, which is where
+Monte Carlo is genuinely needed. The geometric-average Asian option does have a
+closed form and is highly correlated with the arithmetic one, so it is used as a
+control variate to sharply reduce the variance of the estimator.
+"""
+
 import numpy as np
 from scipy.stats import norm
 

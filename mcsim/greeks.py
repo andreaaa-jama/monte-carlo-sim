@@ -1,3 +1,12 @@
+"""
+Greeks estimation by Monte Carlo.
+
+Computes delta and vega by finite differences, re-using the same random draws for
+the bumped and unbumped prices (common random numbers) so that simulation noise
+largely cancels in the difference. Also provides a pathwise delta estimator, which
+differentiates the payoff directly along each path and needs no bump.
+"""
+
 import numpy as np
 
 

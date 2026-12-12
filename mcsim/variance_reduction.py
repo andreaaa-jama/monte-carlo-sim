@@ -1,5 +1,13 @@
-import numpy as np
+"""
+Variance reduction techniques for Monte Carlo pricing.
 
+Implements antithetic variates (pairing each draw Z with -Z) and a control
+variate (a correlated quantity with a known expectation, used to correct the
+estimator). Both reduce the standard error for the same number of simulations,
+which is equivalent to reaching the same precision with fewer paths.
+"""
+
+import numpy as np
 
 def mc_call_antithetic(S0, K, r, sigma, T, n_paths, seed=None):
     n_pairs = n_paths // 2
@@ -11,10 +19,11 @@ def mc_call_antithetic(S0, K, r, sigma, T, n_paths, seed=None):
     ST_up = S0 * np.exp(drift + vol * Z)
     ST_down = S0 * np.exp(drift - vol * Z)
 
+    discount = np.exp(-r * T)
     payoff_up = np.maximum(ST_up - K, 0.0)
     payoff_down = np.maximum(ST_down - K, 0.0)
 
-    pair_average = np.exp(-r * T) * (payoff_up + payoff_down) / 2
+    pair_average = discount * (payoff_up + payoff_down) / 2
 
     price = pair_average.mean()
     std_error = pair_average.std(ddof=1) / np.sqrt(n_pairs)
