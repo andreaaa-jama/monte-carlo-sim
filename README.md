@@ -6,6 +6,16 @@ quantified error. Every result is checked against a known analytical answer.
 
 **Full walkthrough with results:** [notebooks/results.ipynb](notebooks/results.ipynb)
 
+## Key results
+
+- **Validated:** Monte Carlo prices match Black-Scholes within their 95% confidence intervals.
+- **Variance reduction:** a control variate gives the precision of ~7× more paths on a European call.
+- **Asian option (no closed form):** using the geometric Asian as a control variate cuts the
+  standard error from 0.0256 to 0.0007, a variance reduction of over 1,000×.
+- **Barrier option:** the simulation and the Broadie-Glasserman-Kou corrected formula agree
+  at every monitoring frequency, isolating discretisation bias from statistical error.
+- **Greeks:** common random numbers reduce the variance of the delta estimate by over 1,000×.
+
 ## Model
 
 Prices follow Geometric Brownian Motion:
@@ -141,8 +151,13 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 
-python -m pytest -v        # run the tests
-python plot_paths.py       # regenerate the figure
+python -m pytest -v                 # run all tests
+python plot_paths.py                # GBM paths
+python plot_convergence.py          # convergence study (1/√N)
+python plot_variance_reduction.py   # variance reduction comparison
+python plot_barrier.py              # barrier discretisation bias
+python plot_greeks.py               # Greeks with common random numbers
+jupyter notebook notebooks/results.ipynb   # full walkthrough       # regenerate the figure
 ```
 
 ```python
@@ -151,12 +166,3 @@ from mcsim.paths import simulate_gbm
 paths = simulate_gbm(S0=100, mu=0.05, sigma=0.2, T=1, n_steps=252, n_paths=100_000, seed=1)
 # shape: (n_paths, n_steps + 1)
 ```
-
-## Roadmap
-
-- [x] GBM path simulator with statistical tests
-- [x] European call/put pricing with standard error and 95% confidence interval, validated against Black-Scholes
-- [x] Convergence study (error vs number of paths, 1/√N)
-- [x] Variance reduction: antithetic variates, control variates
-- [x] Path-dependent options (Asian, barrier)
-- [x] Greeks with common random numbers
