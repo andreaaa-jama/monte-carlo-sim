@@ -1,8 +1,7 @@
 # Monte Carlo Simulation Engine
 
 A from-scratch Monte Carlo engine in Python (NumPy), built to simulate stock price
-paths under Geometric Brownian Motion and, next, to price derivatives with
-quantified error. Every result is checked against a known analytical answer.
+paths under Geometric Brownian Motion and to price European, Asian and barrier options with quantified error. Every result is checked against a known analytical answer.
 
 **Full walkthrough with results:** [notebooks/results.ipynb](notebooks/results.ipynb)
 
@@ -126,7 +125,7 @@ bias; the pathwise estimator has neither the bump nor the bias.
 
 ## Validation
 
-27 `pytest` tests check every estimator against an exact answer or an independent method:
+28 `pytest` tests check every estimator against an exact answer or an independent method:
 
 - GBM paths: shape, starting value, mean of S_T and log-return statistics vs closed form.
 - European call: Monte Carlo (plain, antithetic, control variate) vs Black-Scholes, within 3 standard errors.
@@ -165,7 +164,7 @@ python plot_convergence.py          # convergence study (1/√N)
 python plot_variance_reduction.py   # variance reduction comparison
 python plot_barrier.py              # barrier discretisation bias
 python plot_greeks.py               # Greeks with common random numbers
-jupyter notebook notebooks/results.ipynb   # full walkthrough       # regenerate the figure
+jupyter notebook notebooks/results.ipynb   # full walkthrough
 ```
 
 ```python

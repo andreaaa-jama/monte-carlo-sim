@@ -1,8 +1,5 @@
 import pytest
 
-from mcsim.barrier import down_and_out_call, down_and_out_call_discrete, mc_down_and_out_call
-from mcsim.pricers import bs_call
-
 from mcsim.barrier import (
     down_and_out_call,
     down_and_out_call_discrete,

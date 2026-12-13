@@ -32,11 +32,7 @@ def down_and_out_call_discrete(S0, K, H, r, sigma, T, n_steps):
     return down_and_out_call(S0, K, H_shifted, r, sigma, T)
 
 
-def mc_down_and_out_call(
-    S0, K, H, r, sigma, T, n_steps, n_paths, seed=None, batch_size=20_000
-):
-    if H > K:
-        raise ValueError("closed form only valid for H <= K")
+def mc_down_and_out_call(S0, K, H, r, sigma, T, n_steps, n_paths, seed=None, batch_size=20_000):
     seeds = np.random.SeedSequence(seed).spawn(int(np.ceil(n_paths / batch_size)))
     discount = np.exp(-r * T)
     payoffs = []
