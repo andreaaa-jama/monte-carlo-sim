@@ -1,10 +1,23 @@
 """
-Greeks estimation by Monte Carlo.
+Greeks estimation by Monte Carlo for a European call.
 
-Computes delta and vega by finite differences, re-using the same random draws for
-the bumped and unbumped prices (common random numbers) so that simulation noise
-largely cancels in the difference. Also provides a pathwise delta estimator, which
-differentiates the payoff directly along each path and needs no bump.
+Delta and vega are computed by central finite differences, re-using the same random
+draws for both bumped prices (common random numbers) so that simulation noise
+largely cancels in the difference. A pathwise delta estimator differentiates the
+payoff directly along each path and needs no bump.
+
+Functions
+---------
+mc_delta(S0, K, r, sigma, T, n_paths, h=0.5, seed, common_random_numbers=True)
+    Delta as (C(S0 + h) - C(S0 - h)) / 2h. Returns (delta, std_error).
+mc_vega(S0, K, r, sigma, T, n_paths, h=0.01, seed, common_random_numbers=True)
+    Vega as (C(sigma + h) - C(sigma - h)) / 2h, per unit of sigma.
+    Returns (vega, std_error).
+mc_delta_pathwise(S0, K, r, sigma, T, n_paths, seed)
+    Average of exp(-rT) * 1{S_T > K} * S_T / S0. Returns (delta, std_error).
+
+Internal helpers: _discounted_payoffs (call payoffs for given draws Z) and
+_finite_difference (estimate and standard error, paired or independent samples).
 """
 
 import numpy as np

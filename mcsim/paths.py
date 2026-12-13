@@ -8,6 +8,13 @@ solution of the SDE, so there is no discretisation error at the simulated dates:
 
 Log-increments are summed with a cumulative sum and exponentiated, so all paths
 are generated in one vectorised NumPy operation (no Python loops).
+
+Functions
+---------
+generate_z_matrix(n_paths, n_steps, seed)
+    Matrix of independent standard normal draws, shape (n_paths, n_steps).
+simulate_gbm(S0, mu, sigma, T, n_steps, n_paths, seed)
+    Simulated price paths, shape (n_paths, n_steps + 1); column 0 is S0.
 """
 
 import numpy as np

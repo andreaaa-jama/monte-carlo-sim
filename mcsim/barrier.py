@@ -4,7 +4,20 @@ Down-and-out barrier option pricing.
 The option is knocked out if the price falls below the barrier during its life.
 Monitoring the barrier only at discrete time steps misses crossings between steps
 and overprices the option, so the Broadie-Glasserman-Kou correction shifts the
-barrier to approximate continuous monitoring.
+barrier to approximate the discretely monitored price.
+
+Functions
+---------
+down_and_out_call(S0, K, H, r, sigma, T)
+    Exact price with a continuously monitored barrier. Only valid for H <= K
+    (raises ValueError otherwise).
+down_and_out_call_discrete(S0, K, H, r, sigma, T, n_steps)
+    Approximate price with n_steps monitoring dates, via the BGK barrier shift
+    H * exp(-0.5826 * sigma * sqrt(dt)).
+mc_down_and_out_call(S0, K, H, r, sigma, T, n_steps, n_paths, seed, batch_size)
+    Monte Carlo price, barrier checked at each step, valid for any barrier level.
+    Paths are simulated in batches to limit memory use.
+    Returns (price, std_error, (ci_low, ci_high)).
 """
 
 import numpy as np
@@ -32,7 +45,9 @@ def down_and_out_call_discrete(S0, K, H, r, sigma, T, n_steps):
     return down_and_out_call(S0, K, H_shifted, r, sigma, T)
 
 
-def mc_down_and_out_call(S0, K, H, r, sigma, T, n_steps, n_paths, seed=None, batch_size=20_000):
+def mc_down_and_out_call(
+    S0, K, H, r, sigma, T, n_steps, n_paths, seed=None, batch_size=20_000
+):
     seeds = np.random.SeedSequence(seed).spawn(int(np.ceil(n_paths / batch_size)))
     discount = np.exp(-r * T)
     payoffs = []

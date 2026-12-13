@@ -14,7 +14,6 @@ def test_far_barrier_gives_vanilla_call():
     assert (
         abs(down_and_out_call(S0, K, 1e-6, r, sigma, T) - bs_call(S0, K, r, sigma, T))
         < 1e-8
-
     )
 
 

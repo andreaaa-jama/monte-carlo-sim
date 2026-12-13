@@ -1,10 +1,18 @@
 """
 Arithmetic Asian option pricing.
 
-The arithmetic-average Asian option has no closed-form price, which is where
-Monte Carlo is genuinely needed. The geometric-average Asian option does have a
-closed form and is highly correlated with the arithmetic one, so it is used as a
-control variate to sharply reduce the variance of the estimator.
+The arithmetic-average Asian call has no closed-form price, which is where Monte
+Carlo is genuinely needed. The geometric-average Asian call does have a closed form
+and is highly correlated with the arithmetic one, so it is used as a control
+variate to sharply reduce the variance of the estimator.
+
+Functions
+---------
+geometric_asian_call(S0, K, r, sigma, T, n_steps)
+    Exact price of a geometric-average Asian call with n_steps equally spaced fixings.
+mc_asian_call(S0, K, r, sigma, T, n_steps, n_paths, seed, control_variate=True)
+    Monte Carlo price of the arithmetic-average Asian call, optionally with the
+    geometric control variate. Returns (price, std_error, (ci_low, ci_high)).
 """
 
 import numpy as np

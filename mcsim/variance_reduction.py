@@ -1,10 +1,18 @@
 """
-Variance reduction techniques for Monte Carlo pricing.
+Variance reduction techniques for Monte Carlo pricing of a European call.
 
-Implements antithetic variates (pairing each draw Z with -Z) and a control
-variate (a correlated quantity with a known expectation, used to correct the
-estimator). Both reduce the standard error for the same number of simulations,
-which is equivalent to reaching the same precision with fewer paths.
+Both methods reduce the standard error for the same number of simulations, which
+is equivalent to reaching the same precision with fewer paths.
+
+Functions
+---------
+mc_call_antithetic(S0, K, r, sigma, T, n_paths, seed)
+    Pairs each draw Z with -Z; the standard error is computed on the pairs.
+    Returns (price, std_error, (ci_low, ci_high)).
+mc_call_control_variate(S0, K, r, sigma, T, n_paths, seed)
+    Uses the discounted stock price (known mean S0) as a control variate, with the
+    optimal coefficient beta = Cov(Y, X) / Var(X).
+    Returns (price, std_error, (ci_low, ci_high), beta).
 """
 
 import numpy as np
